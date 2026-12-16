@@ -208,7 +208,7 @@ table.dt{width:100%;border-collapse:separate;border-spacing:0;background:#fff;bo
 .tabs.dense .note.tnote{padding:10px 16px;font-size:12.5px}.tabs.dense .note.tnote>.ic{width:32px;height:32px;padding:7px}
 .done .nx{font-size:13px;margin-bottom:2px}
 .checklist.dense{gap:4px}.checklist.dense label{font-size:15px}
-</style><meta name="robots" content="noindex"><style>#stage{position:absolute!important;left:50%;top:50%;margin:-360px 0 0 -640px}@media(max-width:900px){#help{display:none}}#ui{opacity:.9}#ui a.volta{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:#96C044;color:#191919;font:600 13px 'Montserrat','Segoe UI',sans-serif;text-decoration:none;white-space:nowrap}#ui a.volta:hover{text-decoration:underline}</style></head>
+</style><meta name="robots" content="noindex"><style>#stage{position:absolute!important;left:50%;top:50%;margin:-360px 0 0 -640px}@media(max-width:1500px){#help{display:none}}#ui{opacity:.9}#ui a.volta{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:#96C044;color:#191919;font:600 13px 'Montserrat','Segoe UI',sans-serif;text-decoration:none;white-space:nowrap}#ui a.volta:hover{text-decoration:underline}</style></head>
 <body><div id="bar"></div><div id="viewport"><main id="stage"><section class="slide dark cover" id="capa" aria-label="Capa">
 <div class="brand a1"><b>Grupo GBS</b><span>Treinamento TOTVS Protheus</span></div>
 <p class="kicker a2">Assunto 09</p>
@@ -280,14 +280,4 @@ function upd(){const n=cks.filter(c=>c.checked).length;document.querySelector('.
  try{localStorage.setItem(KEY,JSON.stringify(cks.map(c=>c.checked)))}catch(e){}}
 cks.forEach((c,i)=>{c.checked=!!saved[i];c.onchange=upd});upd();
 const start=byId(location.hash.slice(1));go(start<0?0:start,location.search.includes('all')?'end':0,false);
-</script><script>(()=>{
-const aberto=()=>['lightbox','overview'].some(i=>document.getElementById(i).classList.contains('on'));
-const fechar=()=>['lightbox','overview'].forEach(i=>document.getElementById(i).classList.remove('on'));
-if(parent===self)return;
-document.querySelector('#ui .volta').remove();document.getElementById('bf').remove();
-document.getElementById('help').textContent='← → navegar · O visão geral · Esc sair · clique nas imagens para ampliar';
-const esc=()=>aberto()?fechar():parent.postMessage('fechar-manual','*');
-addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopImmediatePropagation();esc()}
- else if(e.key.toLowerCase()==='f')e.stopImmediatePropagation()},true);
-addEventListener('message',e=>{if(e.source===parent&&e.data==='esc')esc()});
-})()</script></body></html>
+</script></body></html>
