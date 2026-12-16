@@ -7,15 +7,16 @@
 body{font-family:Montserrat,'Segoe UI',Arial,sans-serif;color:#191919;background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased}
 .lay{display:grid;grid-template-columns:288px minmax(0,1fr)}
 .w{width:100%;max-width:908px;margin:0 auto;padding:0 24px}
-.side{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid #E5E7EB;background:#FAFAFA;padding:28px 16px 24px}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;background:#262626;color:#fff;color-scheme:dark;scrollbar-color:#5C5C5C #262626;padding:28px 16px 24px}
 .side img{height:24px;display:block;margin:0 10px 22px}
-.side input{width:100%;font:500 14px Montserrat,'Segoe UI',sans-serif;color:inherit;padding:10px 12px;border:1.5px solid #8a8a8a;border-radius:10px;background:#fff}
-.side h2{margin:22px 10px 6px}
-.side button,.side li a{display:flex;gap:10px;width:100%;text-align:left;font:500 13.5px/1.35 Montserrat,'Segoe UI',sans-serif;color:#3D3D3C;text-decoration:none;padding:8px 10px;border:0;border-radius:8px;background:none;cursor:pointer}
-.side button span{margin-left:auto;color:#6b6b6b}.side li a span{color:#6b6b6b;font-weight:600;min-width:20px}
-.side button:hover,.side li a:hover{background:#EDEDED}
-.side button[aria-pressed=true]{background:#96C04440;color:#191919;font-weight:700}
-.nada{font-size:13px;color:#5C5C5C;padding:6px 10px}
+.side input{width:100%;font:500 14px Montserrat,'Segoe UI',sans-serif;color:inherit;padding:10px 12px;border:1.5px solid #7D7D7D;border-radius:10px;background:#191919}
+.side input::placeholder{color:#B5B5B5}.side input:focus{outline:3px solid #96C04455;border-color:#96C044}
+.side h2{margin:22px 10px 6px;color:#96C044}
+.side button,.side li a{display:flex;gap:10px;width:100%;text-align:left;font:500 13.5px/1.35 Montserrat,'Segoe UI',sans-serif;color:#E5E7EB;text-decoration:none;padding:8px 10px;border:0;border-radius:8px;background:none;cursor:pointer}
+.side button span{margin-left:auto;color:#B5B5B5}.side li a span{color:#96C044;font-weight:600;min-width:20px}
+.side button:hover,.side li a:hover{background:#3D3D3C;color:#fff}
+.side button[aria-pressed=true]{background:#96C044;color:#191919;font-weight:700}.side button[aria-pressed=true] span{color:#191919}
+.nada{font-size:13px;color:#B5B5B5;padding:6px 10px}
 .topo,.fundo{display:none}
 .mbtn{font:600 14px Montserrat,'Segoe UI',sans-serif;color:#191919;background:#fff;border:1.5px solid #cfcfcf;border-radius:99px;padding:9px 16px;cursor:pointer}
 #leitor{position:fixed;inset:0;z-index:20;background:#111;color:#fff;display:flex;flex-direction:column}
@@ -42,7 +43,7 @@ ul{list-style:none}
 .ac{display:flex;gap:8px}
 .b{font-size:13px;font-weight:600;text-decoration:none;padding:9px 15px;border-radius:99px;white-space:nowrap;color:#191919;border:1.5px solid #cfcfcf}
 .b:hover{border-color:#191919}.b.p{background:#96C044;border-color:#96C044}.b.p:hover{background:#7EA12D;border-color:#7EA12D}
-a:focus-visible,button:focus-visible{outline:3px solid #527C2C;outline-offset:2px}#leitor :focus-visible{outline-color:#96C044}
+a:focus-visible,button:focus-visible{outline:3px solid #527C2C;outline-offset:2px}#leitor :focus-visible,.side :focus-visible{outline-color:#96C044}
 .ps{grid-column:2/-1;font-size:13px}.ps a{display:block;color:#3D3D3C;padding:4px 0;text-decoration-color:#bbb}
 mark{background:#96C04455;color:inherit}
 [hidden]{display:none!important}
@@ -56,7 +57,7 @@ footer{margin:56px 0 40px;font-size:12.5px;color:#6b6b6b}
 </style></head><body><div class="lay" id="lay">
 <header class="topo"><img src="assets/logo.png" alt="Viação Garcia"><button class="mbtn" id="abrir" type="button" aria-expanded="false" aria-controls="side">Menu</button></header>
 <div class="fundo" id="fundo"></div>
-<nav class="side" id="side" aria-label="Manuais"><img src="assets/logo.png" alt="Viação Garcia">
+<nav class="side" id="side" aria-label="Manuais"><img src="assets/logo-branco.png" alt="Viação Garcia">
 <input id="q2" type="search" autocomplete="off" placeholder="Buscar manual" aria-label="Buscar manual no menu">
 <h2>Filtrar por tema</h2><ul><li><button type="button" data-g="" aria-pressed="true">Todos<span>13</span></button></li><li><button type="button" data-g="0" aria-pressed="false">Primeiros passos<span>2</span></button></li><li><button type="button" data-g="1" aria-pressed="false">Navegar no sistema<span>4</span></button></li><li><button type="button" data-g="2" aria-pressed="false">Encontrar registros<span>2</span></button></li><li><button type="button" data-g="3" aria-pressed="false">Imprimir e consultar<span>2</span></button></li><li><button type="button" data-g="4" aria-pressed="false">Processos do almoxarifado<span>3</span></button></li></ul><h2>Manuais</h2><ul><li id="s01"><a href="manuais/01-webagent-e-login.html"><span>01</span>Acesso ao sistema</a></li><li id="s03"><a href="manuais/03-trocar-modulo-filial.html"><span>03</span>Trocar módulo ou filial</a></li><li id="s04"><a href="manuais/04-navegar-menus.html"><span>04</span>Navegar pelos menus</a></li><li id="s05"><a href="manuais/05-varias-telas-abertas.html"><span>05</span>Trabalhar com várias telas abertas</a></li><li id="s06"><a href="manuais/06-pesquisar-tela.html"><span>06</span>Pesquisar uma tela pelo nome</a></li><li id="s07"><a href="manuais/07-estrutura-da-rotina.html"><span>07</span>Como uma rotina é organizada</a></li><li id="s08"><a href="manuais/08-filtro-rapido-coluna.html"><span>08</span>Filtro rápido por coluna (3 barrinhas)</a></li><li id="s09"><a href="manuais/09-filtro-personalizado.html"><span>09</span>Filtro personalizado</a></li><li id="s10"><a href="manuais/10-imprimir-exportar.html"><span>10</span>Imprimir e exportar os dados da tela</a></li><li id="s11"><a href="manuais/11-consultar-saldos.html"><span>11</span>Consultar saldos em estoque</a></li><li id="s12"><a href="manuais/12-solicitacoes-ao-armazem.html"><span>12</span>Solicitações ao armazém</a></li><li id="s13"><a href="manuais/13-pre-documento-de-entrada.html"><span>13</span>Pré-documento de entrada</a></li><li id="s14"><a href="manuais/14-codificacao-dos-itens.html"><span>14</span>Codificação dos itens</a></li></ul><p class="nada" id="nada" hidden>Nenhum manual encontrado.</p></nav>
 <div class="w">
