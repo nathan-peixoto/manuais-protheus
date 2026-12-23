@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Localizador de códigos · Protheus</title><meta name="robots" content="noindex">
+<meta name="description" content="Encontre o código novo do Protheus a partir do código antigo do Delsoft, da descrição ou da referência.">
+<style>
+@font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(dados/montserrat.woff2) format('woff2')}
+:root{--ink:#191919;--ink2:#3D3D3C;--graphite:#262626;--muted:#5C5C5C;--subtle:#7D7D7D;--surface:#F2F2F2;--hair:#E5E7EB;
+--green:#527C2C;--lime:#96C044;--lime-h:#7EA12D;--lime2:#B3E961;--slate:#536D88;--red:#B83A3A;--amber:#8A5A00;--r:16px;--sh:0 4px 20px rgb(0 0 0/.07)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,'Segoe UI',Arial,sans-serif;background:var(--surface);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;color:inherit}
+svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header.top{background:#fff;border-bottom:1px solid var(--hair)}
+header.top .wrap{display:flex;align-items:center;gap:16px;height:64px}
+header.top img{height:28px}header.top .sep{width:1px;height:24px;background:#cfcfcf}
+header.top .nm{font-size:14px;font-weight:600;color:var(--ink2);flex:1}header.top .nm span{display:block;font-size:11.5px;font-weight:500;color:var(--subtle)}
+.volta{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:99px;border:1.5px solid #cfcfcf;background:#fff;white-space:nowrap}
+.volta:hover{border-color:var(--ink)}
+.hero{background:var(--graphite);color:#fff;border-radius:24px;margin-top:18px;padding:40px 44px 30px}
+.hero .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--lime);background:rgb(150 192 68/.12);border:1px solid rgb(150 192 68/.35);padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.hero h1{font-weight:300;font-size:34px;line-height:1.15;letter-spacing:-.5px}.hero h1 b{font-weight:700;color:var(--lime)}
+.hero p.lead{color:#cfcfcf;font-size:14.5px;margin-top:8px;max-width:700px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+.tabs button{display:inline-flex;align-items:center;gap:8px;border:1px solid rgb(255 255 255/.16);background:rgb(255 255 255/.06);color:#e6e6e6;font-size:13.5px;font-weight:600;padding:9px 16px;border-radius:99px;cursor:pointer}
+.tabs button:hover{border-color:var(--lime)}
+.tabs button[aria-selected=true]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.sbox{position:relative;margin-top:16px}
+.sbox>svg.ic{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:var(--subtle)}
+.sbox input{width:100%;font:500 17px Montserrat,'Segoe UI',sans-serif;padding:18px 110px 18px 54px;border-radius:99px;border:2px solid transparent;background:#fff;color:var(--ink);outline:none}
+.sbox input::-webkit-search-cancel-button{display:none}
+.sbox input:focus{border-color:var(--lime)}.sbox input::placeholder{color:#8a8a8a}
+.sbox .limpa{position:absolute;right:14px;top:50%;transform:translateY(-50%);border:0;background:var(--surface);color:var(--muted);font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:99px;cursor:pointer}
+.ex{margin-top:12px;font-size:12.5px;color:#a9a9a9;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ex button{border:1px solid rgb(255 255 255/.16);background:rgb(255 255 255/.06);color:#fff;font-size:12.5px;padding:5px 12px;border-radius:99px;cursor:pointer}
+.ex button:hover{border-color:var(--lime)}
+.filtros{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:18px 0 4px;font-size:13px}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--hair);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:99px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.filtros label{display:inline-flex;align-items:center;gap:7px;color:var(--muted);cursor:pointer}
+.filtros select{font:500 13px Montserrat,'Segoe UI',sans-serif;padding:7px 10px;border-radius:10px;border:1px solid var(--hair);background:#fff;max-width:300px}
+.resumo{font-size:13.5px;color:var(--muted);margin:14px 0 10px;min-height:20px}.resumo b{color:var(--ink)}
+.dica{background:#fff;border-left:4px solid var(--lime);border-radius:10px;padding:12px 16px;font-size:13.5px;color:var(--ink2);margin:10px 0}
+.dica.alerta{border-color:#D9A400;background:#FFF9E6}
+.dica button{border:0;background:none;color:var(--green);font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+.lista{display:flex;flex-direction:column;gap:12px}
+.it{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px}
+.it.fora{background:#fafafa;box-shadow:none;border:1px dashed #d6d6d6}
+.cod{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cod .nv{font:700 22px/1.1 Consolas,'Cascadia Mono',monospace;letter-spacing:.5px}
+.cod .nv i{font-style:normal;color:var(--green)}.cod .nv s{text-decoration:none;color:var(--subtle)}
+.cod .sem{font-size:15px;font-weight:600;color:var(--red)}
+.b{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #cfcfcf;background:#fff;border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none}
+.b:hover{border-color:var(--ink)}.b.p{background:var(--lime);border-color:var(--lime)}.b.p:hover{background:var(--lime-h);border-color:var(--lime-h)}
+.b.on{color:#9a6b00;border-color:#e6c15a;background:#fff8e0}.b.on svg{fill:#e6b400}
+.st{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.st.C{background:#e8f3d6;color:#3c5e1d}.st.F,.st.A{background:#FFF1C9;color:var(--amber)}.st.D,.st.X{background:#fde3e3;color:var(--red)}
+.ds{font-size:15.5px;font-weight:600;grid-column:1}
+.antes{grid-column:1;font-size:13px;color:var(--muted)}.antes b{font:600 13.5px Consolas,monospace;color:var(--ink2)}
+.tags{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tags span{font-size:12px;background:var(--surface);border-radius:8px;padding:3px 9px;color:var(--ink2)}
+.tags span.lon{background:#e7edf4;color:var(--slate);font-weight:600}
+.refs{grid-column:1;font-size:12.5px;color:var(--muted)}.refs code{font:12.5px Consolas,monospace;background:var(--surface);padding:1px 6px;border-radius:5px;margin-right:4px;color:var(--ink2)}
+.acoes{grid-column:2;grid-row:1/span 5;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.obs{grid-column:1/-1;font-size:13px;color:var(--ink2);background:#FFF9E6;border-radius:10px;padding:10px 12px}
+.eq{grid-column:1/-1;border-top:1px solid var(--hair);margin-top:8px;padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.eq p{font-size:12.5px;color:var(--muted)}
+.eq a{display:flex;gap:10px;align-items:baseline;font-size:13px;text-decoration:none;padding:4px 0;cursor:pointer}
+.eq a b{font:700 13.5px Consolas,monospace}.eq a:hover span{text-decoration:underline}
+.lk{border:0;background:none;color:var(--green);font-weight:700;text-decoration:underline;cursor:pointer}
+mark{background:#96C04466;color:inherit;border-radius:3px}
+.mais{display:block;margin:16px auto 0}
+.vazio{text-align:center;background:#fff;border-radius:var(--r);padding:36px 20px;color:var(--muted)}.vazio h3{color:var(--ink);font-size:17px;margin-bottom:6px}
+.painel{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:22px 24px;margin-top:18px}
+.painel h2{font-size:19px;font-weight:600;margin-bottom:6px}.painel p{font-size:14px;color:var(--muted)}
+textarea{width:100%;min-height:150px;margin-top:12px;font:14px/1.5 Consolas,monospace;padding:12px 14px;border:1.5px solid #bdbdbd;border-radius:12px;resize:vertical}
+textarea:focus{outline:3px solid #96C04466;border-color:var(--green)}
+.linha{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--subtle);border-bottom:2px solid var(--hair);padding:8px}
+td{border-bottom:1px solid var(--hair);padding:8px;vertical-align:top}td.m{font:600 13px Consolas,monospace;white-space:nowrap}
+.gbusca{width:100%;font:500 14px Montserrat,'Segoe UI',sans-serif;padding:11px 14px;border:1.5px solid #bdbdbd;border-radius:12px;margin-top:12px}
+.fam{margin-top:18px}.fam h3{font-size:13px;color:var(--green);font-weight:700;margin-bottom:8px}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.gg button{display:flex;justify-content:space-between;gap:10px;text-align:left;border:1px solid var(--hair);background:#fff;border-radius:10px;padding:9px 12px;font-size:13px;cursor:pointer}
+.gg button:hover{border-color:var(--lime);background:#f7fbef}.gg b{font:700 13px Consolas,monospace;margin-right:6px}.gg small{color:var(--subtle);white-space:nowrap}
+.anat{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+.anat div{text-align:center;border-radius:12px;padding:12px 16px;background:var(--surface);min-width:92px}
+.anat div b{display:block;font:700 28px Consolas,monospace}.anat div span{font-size:12px;color:var(--muted)}
+.anat div:first-child{background:#e8f3d6}.anat div:first-child b{color:var(--green)}
+.tb2 td:first-child{font:700 14px Consolas,monospace;color:var(--green)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;padding:11px 18px;border-radius:99px;opacity:0;transition:.2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+footer{margin:44px 0 36px;font-size:12.5px;color:var(--subtle)}
+.carregando{padding:30px;text-align:center;color:var(--muted)}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+[hidden]{display:none!important}
+@media(max-width:720px){.hero{padding:28px 20px 22px;border-radius:18px}.hero h1{font-size:26px}.it{grid-template-columns:1fr}.acoes{grid-column:1;grid-row:auto;flex-direction:row;flex-wrap:wrap;align-items:center}
+header.top .nm{display:none}.sbox input{font-size:15px;padding-right:80px}
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}.tabs button{flex:none;font-size:12.5px;padding:8px 13px}}
+@media(max-width:480px){.volta .vt{display:none}}
+</style></head><body>
+<header class="top"><div class="wrap"><img src="dados/logo.png" alt="Viação Garcia"><div class="sep"></div>
+<div class="nm">Localizador de códigos<span>Código antigo → código novo no Protheus</span></div>
+<a class="volta" href="index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="vt">Todos os manuais</span></a></div></header>
+<main class="wrap">
+<section class="hero"><span class="tag">#CódigoNovo</span>
+<h1>Qual é o <b>código novo</b> deste material?</h1>
+<p class="lead">Digite o código antigo do Delsoft, o código novo, um pedaço da descrição ou a referência do fabricante. A busca não liga para acentos e aceita só o começo das palavras.</p>
+<div class="tabs" role="tablist">
+<button id="t-buscar" role="tab" aria-selected="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>Buscar</button>
+<button id="t-lote" role="tab" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Converter uma lista</button>
+<button id="t-grupos" role="tab" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Navegar por grupo</button>
+<button id="t-codigo" role="tab" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>Como ler o código</button></div>
+<div id="busca"><div class="sbox"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Ex.: 4209092, OR42090092, filtro de óleo scania…" aria-label="Código antigo, código novo, descrição ou referência"><button class="limpa" id="limpa" type="button" hidden>Limpar</button></div>
+<div class="ex"><span>Experimente:</span><button type="button" data-ex="4209092">4209092</button><button type="button" data-ex="OR42090092">OR42090092</button><button type="button" data-ex="filtro combustivel volvo">filtro combustivel volvo</button><button type="button" data-ex="lampada 24v">lampada 24v</button><button type="button" data-ex="luva">luva</button><button type="button" data-ex="000.327.76.25">000.327.76.25</button></div></div>
+</section>
+<div id="p-buscar">
+<div class="filtros"><div class="seg" id="emp" role="group" aria-label="Empresa"><button data-v="" aria-pressed="true">Todas</button><button data-v="0" aria-pressed="false">VGBS</button><button data-v="1" aria-pressed="false">Londrisul</button></div>
+<select id="cat" aria-label="Categoria"></select><select id="grp" aria-label="Grupo"></select>
+<label><input type="checkbox" id="fora" checked> Mostrar itens não migrados</label></div>
+<p class="resumo" id="resumo" role="status"></p><div class="dica" id="dica" hidden></div>
+<div class="lista" id="lista"><div class="carregando">Carregando a lista de materiais…</div></div><button class="b mais" id="mais" hidden></button></div>
+<section class="painel" id="p-lote" hidden><h2>Converter uma lista de códigos</h2>
+<p>Cole os códigos antigos (ou descrições), um por linha. Pode copiar direto de uma coluna do Excel. Depois copie a tabela de volta para o Excel ou baixe em CSV.</p>
+<textarea id="ltxt" placeholder="4209092&#10;4402045&#10;1001003" aria-label="Lista de códigos"></textarea>
+<div class="linha"><button class="b p" id="lconv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>Converter</button><button class="b" id="llimpa">Limpar</button>
+<span id="lacoes" hidden><button class="b" id="lcopia"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Copiar tabela</button> <button class="b" id="lcsv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar CSV</button></span></div>
+<div id="lres"></div></section>
+<section class="painel" id="p-grupos" hidden><h2>Navegar por grupo</h2><p>Os 4 números depois das letras do código novo são o grupo. Escolha um grupo para ver os itens dele.</p>
+<input class="gbusca" id="gq" type="search" placeholder="Filtrar grupos: ex. freio, scania, 4201" aria-label="Filtrar grupos"><div id="glist"></div></section>
+<section class="painel" id="p-codigo" hidden><h2>Como ler o código novo</h2>
+<p>O código antigo tinha 7 números. O novo tem 10 caracteres: 2 letras na frente e um zero a mais na 6ª posição.</p>
+<div class="anat"><div><b>OR</b><span>Prefixo</span></div><div><b>42</b><span>Grupo</span></div><div><b>06</b><span>Subgrupo</span></div><div><b>0240</b><span>Item</span></div></div>
+<table class="tb2"><thead><tr><th>Código antigo</th><th>Código novo</th></tr></thead><tbody><tr><td>4206240</td><td>OR42060240</td></tr></tbody></table>
+<p style="margin-top:16px"><b>Prefixos mais comuns</b> (coluna “Categoria” da planilha de cadastro):</p>
+<table><tbody><tr><td class="m">OR</td><td>Original</td></tr><tr><td class="m">PL</td><td>Paralelo</td></tr><tr><td class="m">RE</td><td>Recuperado</td></tr><tr><td class="m">UN</td><td>Universal (no manual 14 aparece como “Único”)</td></tr></tbody></table>
+<p style="margin-top:14px">Atenção: o mesmo código antigo pode ter virado mais de um código novo (por exemplo, um para a VGBS e outro para a Londrisul). Sempre confira a descrição.</p>
+<p style="margin-top:10px">Mais detalhes no manual <a href="manuais/14-codificacao-dos-itens.html">14 · Codificação dos itens</a>.</p></section>
+<footer>Fonte: planilha final do cadastro de produtos (19/11/2026) · <span id="total">…</span> códigos novos · A situação “Cadastro pendente” é a da data da planilha: na dúvida, confira no Protheus ou com a equipe de cadastro.</footer>
+</main><div class="toast" id="toast" role="status"></div>
+<script src="dados/produtos.js"></script><script>
+const SV={"copiar": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1\"/></svg>", "estrela": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z\"/></svg>", "troca": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 8h13l-3-3M20 16H7l3 3\"/></svg>", "busca": "<svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M16 16l5 5\"/></svg>"},L=window.LOC,$=i=>document.getElementById(i),q=$('q');
+const N=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+const C=s=>N(s).replace(/[^A-Z0-9]/g,'');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STL={C:'Cadastrado',F:'Cadastro pendente',A:'Ativo · cadastro pendente',D:'Duplicado',X:'Não migrado'};
+const STX={F:'Na planilha de 19/11/2026 este código ainda estava para ser cadastrado. Se não aparecer no Protheus, fale com a equipe de cadastro.',
+ A:'Bem do ativo imobilizado. Na planilha de 19/11/2026 ainda estava para ser cadastrado.',
+ D:'Este código antigo foi considerado duplicado de outro item e não ganhou código novo. Procure pela descrição para achar o item que ficou valendo.',
+ X:'Este código antigo não foi migrado para o Protheus. Procure pela descrição ou fale com a equipe de cadastro.'};
+const SIN={MERCEDES:['MERCEDES','MB','M.B'],MB:['MB','MERCEDES'],VOLKSWAGEN:['VOLKSWAGEN','VOLKS','VW'],VW:['VW','VOLKS'],VOLKS:['VOLKS','VW'],SCANIA:['SCANIA','SC'],
+ PARAFUSO:['PARAFUSO','PARAF'],ROLAMENTO:['ROLAMENTO','ROLAM','ROL'],DIANTEIRO:['DIANTEIRO','DIANT','DIANTEIRA'],TRASEIRO:['TRASEIRO','TRAS','TRASEIRA'],
+ ESQUERDO:['ESQUERDO','ESQ','ESQUERDA','LE'],DIREITO:['DIREITO','DIR','DIREITA','LD'],LAMPADA:['LAMPADA','LAMP'],
+ MANGUEIRA:['MANGUEIRA','MANG'],ARRUELA:['ARRUELA','ARR'],AMORTECEDOR:['AMORTECEDOR','AMORT'],
+ OLEO:['OLEO','OL'],FILTRO:['FILTRO','FILT'],JOGO:['JOGO','JG'],CONJUNTO:['CONJUNTO','CONJ','CJ'],ONIBUS:['ONIBUS','ONIB'],PECA:['PECA','PC','PCS']};
+const I=L.itens.map((a,ix)=>{const o={ix};L.campos.forEach((k,j)=>o[k]=a[j]);
+  o.cat=o.cat||'';o.pre=o.p.slice(0,2);o.dig=o.p.slice(2);
+  o.h=' '+N([o.p,o.pd,o.d,o.dd,o.refs.join(' ')].join(' ')).replace(/[^A-Z0-9]+/g,' ')+' '+o.refs.map(C).join(' ')+' ';
+  return o});
+const porD={},porP={},porDig={},porAg={};
+I.forEach(o=>{if(o.d)(porD[o.d]=porD[o.d]||[]).push(o);if(o.p){porP[o.p]=o;(porDig[o.dig]=porDig[o.dig]||[]).push(o)}
+  if(o.ag)(porAg[o.ag+'|'+o.lon]=porAg[o.ag+'|'+o.lon]||[]).push(o)});
+let VOC=null;
+function voc(){if(VOC)return VOC;const s={};I.forEach(o=>N(o.pd+' '+o.dd).split(/[^A-Z0-9]+/).forEach(w=>{if(w.length>3&&!/\d/.test(w))s[w]=(s[w]||0)+1}));return VOC=Object.entries(s).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
+function lev(a,b,m){if(Math.abs(a.length-b.length)>m)return m+1;let pp=null,p=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){const c=[i];let mn=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],pp[j-2]+1);mn=Math.min(mn,c[j])}if(mn>m)return m+1;pp=p;p=c}return p[b.length]}
+function sugerir(t){if(t.length<4||/\d/.test(t))return null;let best=null,bd=3;for(const w of voc()){const d=lev(t,w,2);if(d<bd){bd=d;best=w;if(d===1)break}}return best}
+
+/* favoritos e filtros salvos neste navegador */
+let FAV=[];try{FAV=JSON.parse(localStorage.getItem('loc-fav')||'[]')}catch(e){}
+const salvaFav=()=>{try{localStorage.setItem('loc-fav',JSON.stringify(FAV))}catch(e){}};
+const F={emp:'',cat:'',g:'',fora:true};
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+async function copiar(t,msg){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast(msg||('Copiado: '+t))}
+
+function tokens(raw){return N(raw).split(/[^A-Z0-9./-]+/).map(t=>t.replace(/[./-]+$/,'')).filter(Boolean)}
+function casa(o,t){const alt=SIN[t]||[t];return alt.some(a=>{const ac=C(a);return ac&&(o.h.includes(' '+ac))})}
+
+function buscar(raw){
+  const r=raw.trim(),ex=[],cod=C(r);let lista=[],modo='texto',aviso='';
+  if(/^\d{5,8}$/.test(cod)&&!/\s/.test(r.replace(/[.\-]/g,''))){            /* código antigo (ou só os dígitos do novo) */
+    modo='antigo';lista=(porD[cod]||[]).slice();
+    if(!lista.length&&cod.length===8){lista=(porDig[cod]||[]).slice();if(lista.length)modo='digitos'}
+    if(!lista.length&&cod.length===7){lista=(porDig[cod.slice(0,4)+'0'+cod.slice(4)]||[]).slice();if(lista.length)modo='conv'}
+    if(!lista.length){const rf=I.filter(o=>o.refs.some(x=>C(x)===cod));if(rf.length){lista=rf;modo='ref'}}
+  }else if(/^[A-Z]{2}[A-Z0-9]{6,8}$/.test(cod)&&/\d{4}/.test(cod)){            /* código novo */
+    modo='novo';const o=porP[cod];if(o)lista=[o];
+    (porDig[cod.slice(2)]||[]).forEach(x=>lista.includes(x)||lista.push(x));
+  }
+  if(!lista.length){
+    const ts=tokens(r);modo=modo==='texto'?'texto':modo+'-texto';
+    if(ts.length){
+      lista=I.filter(o=>ts.every(t=>casa(o,t)));
+      if(!lista.length){const sug=ts.map(t=>I.some(o=>casa(o,t))?t:(sugerir(t)||t));
+        if(sug.join(' ')!==ts.join(' ')){aviso=sug.join(' ').toLowerCase();}}
+      const pd=t=>' '+N(t).replace(/[^A-Z0-9]+/g,' ');
+      lista.forEach(o=>{let s=0;const a=pd(o.pd),b=pd(o.dd);ts.forEach(t=>{if(a.includes(' '+t))s+=3;if(b.includes(' '+t))s+=1;if(o.refs.some(x=>C(x)===C(t)))s+=6;if(o.d===t||o.p===t)s+=10});
+        if(a.trim().startsWith(ts[0]))s+=2;o._s=s});
+      lista.sort((x,y)=>(y._s-x._s)||(ordem(x)-ordem(y))||x.pd.localeCompare(y.pd));
+    }
+  }
+  return {lista,modo,aviso};
+}
+const ordem=o=>({C:0,F:1,A:2,D:3,X:4}[o.st]??5);
+function filtra(l){return l.filter(o=>(F.emp===''||String(o.lon)===F.emp)&&(F.cat===''||o.cat===F.cat)&&(F.g===''||o.g===F.g||(!o.g&&o.d.startsWith(F.g)))&&(F.fora||!'DX'.includes(o.st)||!o.st))}
+
+function marca(t,ts){if(!ts.length)return esc(t);let s=esc(t);const n=N(t);const iv=[];
+  ts.forEach(x=>(SIN[x]||[x]).forEach(a=>{const ac=N(a);if(ac.length<2)return;let i=-1;while((i=n.indexOf(ac,i+1))>-1){if(i===0||/[^A-Z0-9]/.test(n[i-1]))iv.push([i,i+ac.length])}}));
+  if(!iv.length)return s;iv.sort((a,b)=>a[0]-b[0]);let out='',p=0;
+  iv.forEach(([a,b])=>{if(a<p)return;out+=esc(t.slice(p,a))+'<mark>'+esc(t.slice(a,b))+'</mark>';p=b});return out+esc(t.slice(p))}
+function novo(o){if(!o.p)return'<span class="sem">Sem código novo</span>';
+  if(/^[A-Z]{2}\d{8}$/.test(o.p))return`<span class="nv" title="Prefixo · grupo · subgrupo · item"><i>${o.p.slice(0,2)}</i>${o.p.slice(2,4)}<s>${o.p.slice(4,6)}</s>${o.p.slice(6)}</span>`;
+  return`<span class="nv">${esc(o.p)}</span>`}
+function equivalentes(o){return o.ag?(porAg[o.ag+'|'+o.lon]||[]).filter(x=>x!==o&&x.p):[]}
+function card(o,ts){
+  const fav=FAV.includes(o.p||'D'+o.d),eq=equivalentes(o),um=L.ums[o.um],gd=L.grupos[o.g],tp=L.tipos[o.tp];
+  return`<article class="it${'DX'.includes(o.st)&&o.st?' fora':''}" data-ix="${o.ix}">
+<div class="cod">${novo(o)}${o.st?`<span class="st ${o.st}">${STL[o.st]}</span>`:''}</div>
+<div class="acoes">${o.p?`<button class="b p" data-copia="${o.p}">${SV.copiar}Copiar código</button>`:''}
+<button class="b${fav?' on':''}" data-fav="${o.p||'D'+o.d}" aria-pressed="${fav}">${SV.estrela}${fav?'Salvo':'Salvar'}</button>
+${eq.length?`<button class="b" data-eq="${o.ix}" aria-expanded="false">${SV.troca}Equivalentes (${eq.length})</button>`:''}
+${!o.p&&o.dd?`<button class="b" data-parecido="${esc(o.dd)}">${SV.busca}Itens parecidos</button>`:''}</div>
+${o.pd?`<div class="ds">${marca(o.pd,ts)}</div>`:''}
+${o.d?`<div class="antes">Código antigo (Delsoft): <b>${marca(o.d,ts)}</b>${o.dd&&o.dd!==o.pd?' · '+marca(o.dd,ts):''}</div>`:'<div class="antes">Sem código antigo: item criado direto no Protheus</div>'}
+<div class="tags">${o.lon?'<span class="lon">Londrisul</span>':''}${o.cat?`<span>${esc(o.cat)}</span>`:tp&&o.tp!=='99'?`<span>${esc(tp)}</span>`:''}
+${o.um?`<span title="Unidade de medida">${esc(o.um)}${um?' · '+esc(um.toLowerCase()):''}</span>`:''}
+${o.g?`<span title="Grupo">Grupo ${o.g}${gd?' · '+esc(gd):''}</span>`:''}${o.arm?`<span title="Armazém padrão">Armazém ${esc(o.arm)}</span>`:''}</div>
+${o.refs.length?`<div class="refs">Referências: ${o.refs.map(r=>`<code>${marca(r,ts)}</code>`).join('')}</div>`:''}
+${STX[o.st]?`<div class="obs">${STX[o.st]}</div>`:''}
+<div class="eq" hidden></div></article>`}
+
+let ATUAL=[],MOSTRA=40,TS=[];
+function render(){
+  const raw=q.value.trim();$('limpa').hidden=!raw;
+  const box=$('lista'),res=$('resumo'),dica=$('dica');
+  if(!raw&&F.g){listarGrupo();history.replaceState(null,'',location.pathname+location.hash);return}
+  if(!raw){res.innerHTML='';dica.hidden=true;box.innerHTML=FAV.length?'<p class="resumo"><b>Seus itens salvos</b></p>'+FAV.map(k=>porP[k]||(porD[k.slice(1)]||[])[0]).filter(Boolean).map(o=>card(o,[])).join(''):
+    `<div class="vazio"><h3>Digite um código antigo, um código novo, uma descrição ou uma referência</h3><p>Exemplos: <i>4209092</i>, <i>OR42090092</i>, <i>filtro combustível volvo</i>, <i>lâmpada 24v</i>.<br>Os itens que você salvar com a estrela aparecem aqui.</p></div>`;
+    $('mais').hidden=true;history.replaceState(null,'',location.pathname+location.hash);return}
+  const {lista,modo,aviso}=buscar(raw);ATUAL=filtra(lista);TS=modo.endsWith('texto')?tokens(raw):[C(raw)];
+  const n=ATUAL.length,esc2=lista.length-n;
+  let msg='';
+  if(modo==='antigo')msg=n?`Código antigo <b>${esc(C(raw))}</b>: ${n} resultado${n>1?'s':''}`:'';
+  else if(modo==='digitos')msg=`Códigos novos com os números <b>${esc(C(raw))}</b> (sem as letras)`;
+  else if(modo==='conv')msg=`Pela regra de conversão, <b>${esc(C(raw))}</b> vira <b>…${esc(C(raw).slice(0,4)+'0'+C(raw).slice(4))}</b>`;
+  else if(modo==='novo')msg=n?`Código novo <b>${esc(C(raw))}</b>`:'';
+  else if(modo==='ref')msg=`Encontrado pela <b>referência</b> ${esc(raw)}`;
+  if(!msg)msg=n?`<b>${n.toLocaleString('pt-BR')}</b> ite${n>1?'ns encontrados':'m encontrado'}`:'';
+  if(esc2>0)msg+=` <span>(${esc2} escondido${esc2>1?'s':''} pelos filtros · <button class="lk" id="tira">mostrar todos</button>)</span>`;
+  res.innerHTML=msg;
+  dica.hidden=true;
+  if(modo==='conv'&&n){dica.hidden=false;dica.className='dica alerta';dica.innerHTML=`O código antigo <b>${esc(C(raw))}</b> não está na planilha. Estes itens têm os mesmos números pela regra de conversão (zero na 6ª posição), mas <b>vieram de outro código antigo</b>: confira a descrição antes de usar.`}
+  if(!n){dica.hidden=false;dica.className='dica alerta';
+    dica.innerHTML=(aviso?`Não achei nada para “${esc(raw)}”. Você quis dizer <button id="sug">${esc(aviso)}</button>? `:`Não achei nada para “${esc(raw)}”. `)+
+      (/^\d+$/.test(C(raw))?'Confira os números do código. Também dá para procurar pela descrição do material.':'Tente menos palavras ou só o começo delas (ex.: <i>amort diant</i>).')+(esc2?' Há resultados escondidos pelos filtros.':'')}
+  MOSTRA=40;desenha();
+  history.replaceState(null,'','?q='+encodeURIComponent(raw)+location.hash);
+}
+function desenha(){$('lista').innerHTML=ATUAL.slice(0,MOSTRA).map(o=>card(o,TS)).join('');const r=ATUAL.length-MOSTRA;$('mais').hidden=r<=0;$('mais').textContent=`Mostrar mais ${Math.min(r,40)} de ${r} restantes`}
+$('mais').onclick=()=>{MOSTRA+=40;desenha()};
+let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,160)});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(tm);render()}});
+$('limpa').onclick=()=>{q.value='';render();q.focus()};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a');if(!b)return;
+  if(b.id==='sug'){q.value=b.textContent;render()}
+  if(b.id==='tira'){F.emp='';F.cat='';F.g='';F.fora=true;sincFiltros();render()}
+  if(b.dataset.copia)copiar(b.dataset.copia);
+  if(b.dataset.ex!==undefined){abaSel('buscar');q.value=b.dataset.ex;render();q.focus()}
+  if(b.dataset.parecido){const w=tokens(b.dataset.parecido).filter(t=>t.length>2&&!/^\d+$/.test(t)).slice(0,3);q.value=w.join(' ').toLowerCase();render()}
+  if(b.dataset.fav){const k=b.dataset.fav,i=FAV.indexOf(k);i<0?FAV.unshift(k):FAV.splice(i,1);salvaFav();b.classList.toggle('on',i<0);b.setAttribute('aria-pressed',i<0);b.lastChild.textContent=i<0?'Salvo':'Salvar';toast(i<0?'Item salvo: aparece aqui quando a busca estiver vazia':'Item removido dos salvos')}
+  if(b.dataset.eq){const o=I[+b.dataset.eq],box=b.closest('.it').querySelector('.eq'),on=box.hidden;box.hidden=!on;b.setAttribute('aria-expanded',on);
+    if(on)box.innerHTML='<p>Mesma peça em outra versão (original, paralela, recuperada...). Confirme a aplicação antes de usar.</p>'+equivalentes(o).map(x=>`<a data-vai="${x.p}"><b>${x.p}</b><span>${esc(x.pd)}</span>${x.cat?`<small class="st C" style="background:var(--surface);color:var(--ink2)">${esc(x.cat)}</small>`:''}</a>`).join('')}
+  if(b.dataset.vai){q.value=b.dataset.vai;render();scrollTo(0,$('busca').offsetTop-10)}
+  if(b.dataset.g){abaSel('buscar');F.g=b.dataset.g;sincFiltros();q.value='';render();scrollTo(0,0)}
+});
+function listarGrupo(){ATUAL=I.filter(o=>o.g===F.g).filter(o=>filtra([o]).length).sort((a,b)=>a.p.localeCompare(b.p));TS=[];
+  $('resumo').innerHTML=`Grupo <b>${F.g}</b> · ${esc(L.grupos[F.g]||'')}: <b>${ATUAL.length}</b> itens. Digite para procurar dentro do grupo ou escolha “Todos os grupos” para sair.`;$('dica').hidden=true;MOSTRA=40;desenha()}
+
+/* filtros */
+function sincFiltros(){document.querySelectorAll('#emp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===F.emp));
+  $('cat').value=F.cat;$('grp').value=F.g;$('fora').checked=F.fora}
+document.querySelectorAll('#emp button').forEach(b=>b.onclick=()=>{F.emp=b.dataset.v;sincFiltros();render()});
+$('cat').onchange=e=>{F.cat=e.target.value;render()};
+$('grp').onchange=e=>{F.g=e.target.value;render()};
+$('fora').onchange=e=>{F.fora=e.target.checked;render()};
+const cats=[...new Set(I.map(o=>o.cat).filter(Boolean))].sort();
+$('cat').innerHTML='<option value="">Todas as categorias</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');
+const cnt={};I.forEach(o=>{if(o.g)cnt[o.g]=(cnt[o.g]||0)+1});
+$('grp').innerHTML='<option value="">Todos os grupos</option>'+Object.keys(L.grupos).map(g=>`<option value="${g}">${g} · ${esc(L.grupos[g])}</option>`).join('');
+
+/* abas */
+const abas=['buscar','lote','grupos','codigo'];
+function abaSel(a){abas.forEach(x=>{$('t-'+x).setAttribute('aria-selected',x===a);$('p-'+x).hidden=x!==a});$('busca').hidden=a!=='buscar';
+  if(a==='grupos')desenhaGrupos();history.replaceState(null,'',location.search+(a==='buscar'?'':'#'+a))}
+abas.forEach(a=>$('t-'+a).onclick=()=>abaSel(a));
+
+/* grupos */
+function desenhaGrupos(){const f=N($('gq').value).trim(),fam={};
+  Object.keys(L.grupos).forEach(g=>{if(!cnt[g])return;if(f&&!N(g+' '+L.grupos[g]).includes(f))return;(fam[g.slice(0,2)]=fam[g.slice(0,2)]||[]).push(g)});
+  const bt=g=>`<button data-g="${g}"><span><b>${g}</b>${esc(L.grupos[g])}</span><small>${cnt[g]} itens</small></button>`;
+  if(f){const gs=Object.keys(fam).sort().flatMap(k=>fam[k]);$('glist').innerHTML=gs.length?`<div class="fam"><h3>${gs.length} grupo${gs.length>1?'s':''}</h3><div class="gg">${gs.map(bt).join('')}</div></div>`:'<p>Nenhum grupo com esse nome.</p>';return}
+  $('glist').innerHTML=Object.keys(fam).sort().map(k=>`<div class="fam"><h3>Grupos ${k}xx</h3><div class="gg">${fam[k].map(g=>`<button data-g="${g}"><span><b>${g}</b>${esc(L.grupos[g])}</span><small>${cnt[g]} itens</small></button>`).join('')}</div></div>`).join('')||'<p>Nenhum grupo com esse nome.</p>'}
+$('gq').addEventListener('input',desenhaGrupos);
+
+/* converter lista */
+let LOTE=[];
+$('lconv').onclick=()=>{const v=$('ltxt').value.split(/[\n;,\t]+/).map(s=>s.trim()).filter(Boolean);LOTE=[];
+  v.forEach(x=>{const r=buscar(x);let l=r.modo.endsWith('texto')?r.lista.slice(0,1):r.lista;if(!l.length)LOTE.push([x,null]);else l.forEach(o=>LOTE.push([x,o]))});
+  const ok=new Set(LOTE.filter(r=>r[1]&&r[1].p).map(r=>r[0])).size;
+  $('lres').innerHTML=v.length?`<p class="resumo"><b>${ok}</b> de <b>${v.length}</b> com código novo.</p><table><thead><tr><th>Você informou</th><th>Código novo</th><th>Descrição no Protheus</th><th>Situação</th></tr></thead><tbody>`+
+    LOTE.map(([x,o])=>`<tr><td class="m">${esc(x)}</td><td class="m">${o&&o.p?o.p:'—'}</td><td>${o?esc(o.pd||o.dd)+(o.lon?' <span class="st" style="background:#e7edf4;color:#536D88">Londrisul</span>':''):'<i>Não encontrado</i>'}</td><td>${o&&o.st?`<span class="st ${o.st}">${STL[o.st]}</span>`:''}</td></tr>`).join('')+'</tbody></table>':'';
+  $('lacoes').hidden=!LOTE.length};
+const linhas=()=>LOTE.map(([x,o])=>[x,o&&o.p||'',o?(o.pd||o.dd):'Não encontrado',o?(o.lon?'Londrisul':'VGBS'):'',o&&o.st?STL[o.st]:'']);
+$('lcopia').onclick=()=>copiar(['Informado\tCódigo novo\tDescrição\tEmpresa\tSituação',...linhas().map(r=>r.join('\t'))].join('\n'),'Tabela copiada: cole no Excel');
+$('lcsv').onclick=()=>{const t='\ufeff'+['Informado;Código novo;Descrição;Empresa;Situação',...linhas().map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';'))].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='codigos_convertidos.csv';a.click()};
+$('llimpa').onclick=()=>{$('ltxt').value='';$('lres').innerHTML='';$('lacoes').hidden=true;$('ltxt').focus()};
+
+/* atalhos */
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();abaSel('buscar');q.focus()}});
+$('total').textContent=I.filter(o=>o.p).length.toLocaleString('pt-BR');
+const h=location.hash.slice(1);if(abas.includes(h))abaSel(h);
+q.value=new URLSearchParams(location.search).get('q')||'';render();
+</script></body></html>
