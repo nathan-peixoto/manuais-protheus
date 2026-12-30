@@ -70,7 +70,7 @@ body.col .it,body.col .brand{justify-content:center;padding:0}body.col .coll svg
 .tx .a b{font:600 12.5px var(--mono);color:var(--ink2)}
 .sit{font-size:12px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
 .sit::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.sit.C{color:#3c6e1d}.sit.F,.sit.A{color:var(--amber)}.sit.D,.sit.X{color:var(--red)}
+.sit.C,.sit.U{color:#3c6e1d}.sit.F,.sit.A{color:var(--amber)}.sit.D,.sit.X{color:var(--red)}
 .cp{width:40px;height:40px;display:grid;place-items:center;border:1px solid transparent;background:none;border-radius:9px;color:var(--muted);cursor:pointer}
 .cp:hover{border-color:#cfcfcf;color:var(--ink);background:#fff}
 .cp.feito{color:var(--green);border-color:var(--lime)}
@@ -103,7 +103,7 @@ dt{color:var(--subtle)}dd{color:var(--ink2);min-width:0;overflow-wrap:anywhere}d
 .eq{list-style:none}.eq li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--hair);font-size:13px;cursor:pointer}
 .eq li:last-child{border:0}.eq li b{font:700 13px var(--mono);white-space:nowrap}.eq li b i{font-style:normal;color:var(--green)}.eq li:hover span{text-decoration:underline}
 .nota{margin-top:14px;font-size:13px;background:#FFF9E6;border-radius:8px;padding:10px 12px;color:var(--ink2)}
-.nota.C{background:#f3f8ea}
+.nota.C,.nota.U{background:#f3f8ea}
 .det .nada{color:var(--muted);font-size:13.5px}
 /* telas */
 .tela{padding-top:22px;max-width:980px}
@@ -203,12 +203,13 @@ const N=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()
 const C=s=>N(s).replace(/[^A-Z0-9]/g,'');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PFX=Object.fromEntries([["OR", "Original"], ["PL", "Paralelo"], ["RE", "Recuperado"], ["UN", "Único"], ["SV", "Serviço"], ["MO", "Mão de obra"], ["DF", "Documento fiscal"]].map(p=>[p[0],p]));
-const STL={C:'Cadastrado',F:'Cadastro pendente',A:'Ativo, cadastro pendente',D:'Duplicado',X:'Não migrado'};
+const STL={C:'Cadastrado',F:'Cadastro pendente',A:'Ativo, cadastro pendente',D:'Duplicado',X:'Não migrado',U:'Centralizado'};
 const STX={C:'Item cadastrado no Protheus na data da planilha.',
  F:'Na planilha de 19/11/2026 este código ainda estava para ser cadastrado. Se não aparecer no Protheus, fale com a equipe de cadastro.',
  A:'Bem do ativo imobilizado. Na planilha de 19/11/2026 ainda estava para ser cadastrado.',
  D:'Este código antigo foi considerado duplicado de outro item e não ganhou código novo. Procure pela descrição para achar o item que ficou valendo.',
- X:'Este código antigo não foi migrado para o Protheus. Procure pela descrição ou fale com a equipe de cadastro.'};
+ X:'Este código antigo não foi migrado para o Protheus. Procure pela descrição ou fale com a equipe de cadastro.',
+ U:'O código desta filial foi centralizado: agora todas usam o mesmo código novo, mostrado acima.'};
 const SIN={MERCEDES:['MERCEDES','MB'],MB:['MB','MERCEDES'],VOLKSWAGEN:['VOLKSWAGEN','VOLKS','VW'],VW:['VW','VOLKS','VOLKSWAGEN'],VOLKS:['VOLKS','VW'],SCANIA:['SCANIA','SC'],
  PARAFUSO:['PARAFUSO','PARAF'],ROLAMENTO:['ROLAMENTO','ROLAM'],DIANTEIRO:['DIANTEIRO','DIANT','DIANTEIRA'],TRASEIRO:['TRASEIRO','TRAS','TRASEIRA'],
  ESQUERDO:['ESQUERDO','ESQ','ESQUERDA'],DIREITO:['DIREITO','DIR','DIREITA'],LAMPADA:['LAMPADA','LAMP'],MANGUEIRA:['MANGUEIRA','MANG'],
@@ -218,7 +219,7 @@ const I=L.itens.map((a,ix)=>{const o={ix};L.campos.forEach((k,j)=>o[k]=a[j]);
   o.h=' '+N([o.p,o.pd,o.d,o.dd,o.refs.join(' ')].join(' ')).replace(/[^A-Z0-9]+/g,' ')+' '+o.refs.map(C).join(' ')+' ';
   return o});
 const porD={},porP={},porDig={},porAg={};
-I.forEach(o=>{if(o.d)(porD[o.d]=porD[o.d]||[]).push(o);if(o.p){porP[o.p]=o;(porDig[o.dig]=porDig[o.dig]||[]).push(o)}
+I.forEach(o=>{if(o.d)(porD[o.d]=porD[o.d]||[]).push(o);if(o.p&&o.st!=='U'){porP[o.p]=o;(porDig[o.dig]=porDig[o.dig]||[]).push(o)}
   if(o.ag)(porAg[o.ag+'|'+o.lon]=porAg[o.ag+'|'+o.lon]||[]).push(o)});
 let VOC=null;
 function voc(){if(VOC)return VOC;const s={};I.forEach(o=>N(o.pd+' '+o.dd).split(/[^A-Z0-9]+/).forEach(w=>{if(w.length>3&&!/\d/.test(w))s[w]=(s[w]||0)+1}));return VOC=Object.entries(s).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
@@ -241,7 +242,7 @@ function copiaCod(o,btn,txt,msg){if(!o.p)return;copiar(txt||o.p,msg);REC=[o.p,..
 
 function tokens(raw){return N(raw).split(/[^A-Z0-9./-]+/).map(t=>t.replace(/[./-]+$/,'')).filter(Boolean)}
 function casa(o,t){return(SIN[t]||[t]).some(a=>{const ac=C(a);return ac&&o.h.includes(' '+ac)})}
-const ordem=o=>({C:0,F:1,A:2,D:3,X:4}[o.st]??5);
+const ordem=o=>({C:0,U:0.5,F:1,A:2,D:3,X:4}[o.st]??5);
 function buscar(raw){
   const r=raw.trim(),cod=C(r);let lista=[],modo='texto',aviso='';
   if(/^\d{5,8}$/.test(cod)&&!/\s/.test(r)){
@@ -289,7 +290,7 @@ function render(){
   if(!raw&&!F.g){ATUAL=[];SEL=-1;$('st').innerHTML='';$('res').innerHTML='';$('mais').hidden=true;$('vazio').hidden=false;detalhe(null);url();return}
   $('vazio').hidden=true;
   let r={lista:[],modo:'grupo',aviso:''};
-  if(raw)r=buscar(raw);else r.lista=I.filter(o=>o.g===F.g).sort((a,b)=>a.p.localeCompare(b.p));
+  if(raw)r=buscar(raw);else r.lista=I.filter(o=>o.g===F.g&&o.st!=='U').sort((a,b)=>a.p.localeCompare(b.p));
   const {lista,modo,aviso}=r;ATUAL=filtra(lista);TS=raw?(modo==='texto'?tokens(raw):[C(raw)]):[];
   const n=ATUAL.length,esc2=lista.length-n,cod=C(raw);
   let msg=n?`<b>${n.toLocaleString('pt-BR')}</b> ${n>1?'itens':'item'}`:'Nenhum item';
@@ -327,7 +328,7 @@ ${padrao?`<div class="anat" aria-label="Partes do código"><span>${o.p.slice(0,2
 <small>${pf?esc(pf[1]):'Prefixo'}</small><small>Grupo</small><small>Subgrupo</small><small>Item</small></div>`:''}
 <div class="bts">${o.p?`<button class="b p" id="dcp">${SV.copiar}Copiar código</button><button class="b" id="dcp2" title="Código e descrição separados por tabulação, para colar no Excel">Copiar com descrição</button>`:''}
 <button class="b" id="dfav" aria-pressed="${fav}">${SV.estrela}${fav?'Salvo':'Salvar'}</button></div>
-${o.st?`<p class="nota ${o.st==='C'?'C':''}"><b>${STL[o.st]}.</b> ${STX[o.st]}</p>`:''}
+${o.st?`<p class="nota ${'CU'.includes(o.st)?o.st:''}"><b>${STL[o.st]}.</b> ${STX[o.st]}</p>`:''}
 <dl>${o.d?`<dt>Código antigo</dt><dd><b>${o.d}</b></dd>`:''}${o.dd&&N(o.dd)!==N(o.pd)?`<dt>Descrição antiga</dt><dd>${esc(o.dd)}</dd>`:''}
 ${pf?`<dt>Prefixo</dt><dd><b>${o.pre}</b> ${esc(pf[1])}</dd>`:''}
 ${o.g?`<dt>Grupo</dt><dd><button class="lk" data-g="${o.g}">${o.g}</button> ${esc(gd||'')}</dd>`:''}
@@ -360,7 +361,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,li,a');if
 });
 
 /* filtros */
-const cntP={};I.forEach(o=>{if(o.p)cntP[o.pre]=(cntP[o.pre]||0)+1});
+const cntP={};I.forEach(o=>{if(o.p&&o.st!=='U')cntP[o.pre]=(cntP[o.pre]||0)+1});
 Object.keys(cntP).forEach(k=>{const e=$('pc-'+k);if(e)e.textContent=cntP[k].toLocaleString('pt-BR')+' itens'});
 $('fora').onchange=e=>{F.fora=e.target.checked;render()};
 
@@ -372,7 +373,7 @@ TELAS.forEach(v=>$('n-'+v).onclick=()=>{mostra(v);if(v==='buscar')q.focus()});
 
 
 /* grupos */
-const cnt={};I.forEach(o=>{if(o.g)cnt[o.g]=(cnt[o.g]||0)+1});
+const cnt={};I.forEach(o=>{if(o.g&&o.st!=='U')cnt[o.g]=(cnt[o.g]||0)+1});
 function grupos(){const f=N($('gq').value).trim(),fam={};
   Object.keys(L.grupos).forEach(g=>{if(!cnt[g])return;if(f&&!N(g+' '+L.grupos[g]).includes(f))return;(fam[g.slice(0,2)]=fam[g.slice(0,2)]||[]).push(g)});
   const bt=g=>`<button data-g="${g}"><span><b>${g}</b>${esc(L.grupos[g])}</span><small>${cnt[g]}</small></button>`;
@@ -398,6 +399,6 @@ $('abrir').onclick=()=>menu(true);$('fundo').onclick=()=>menu(false);
 function medeBar(){const b=document.querySelector('.bar');if(b)document.documentElement.style.setProperty('--bar',(b.offsetHeight+12)+'px')}
 addEventListener('resize',medeBar);
 
-$('total').textContent=I.filter(o=>o.p).length.toLocaleString('pt-BR');$('nrec').textContent=FAV.length+REC.length||'';
+$('total').textContent=I.filter(o=>o.p&&o.st!=='U').length.toLocaleString('pt-BR');$('nrec').textContent=FAV.length+REC.length||'';
 const h=location.hash.slice(1);q.value=new URLSearchParams(location.search).get('q')||'';mostra(TELAS.includes(h)?h:'buscar');render();medeBar();if(VIEW==='buscar')q.focus();
 </script></body></html>
