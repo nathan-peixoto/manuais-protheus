@@ -644,7 +644,7 @@ window.CatitaDesenho={"grande": "<svg xmlns=\"http://www.w3.org/2000/svg\" class
 <section class="painel" id="painel" role="dialog" aria-labelledby="nome" tabindex="-1" hidden>
 <header class="cab"><h2 id="nome">Catita<small>Tira-dúvidas dos manuais</small></h2><button type="button" id="temas" aria-pressed="false" aria-label="Ver assuntos" title="Ver assuntos">${ic('livro')}</button><button type="button" id="nova" aria-label="Nova conversa" title="Nova conversa">${ic('nova')}</button><button type="button" id="fecha" aria-label="Fechar a conversa" title="Fechar">${ic('x')}</button></header>
 <div class="corpo" id="corpo" tabindex="-1"><div id="log" role="log" aria-live="polite" aria-label="Conversa com a Catita"></div><div id="tela" hidden></div></div>
-<form class="escreve"><label for="campo">Escreva sua dúvida</label><textarea id="campo" rows="1" maxlength="300" enterkeyhint="send" autocomplete="off" placeholder="Escreva sua dúvida" aria-describedby="nota"></textarea><button class="envia" type="submit" aria-label="Enviar" title="Enviar">${ic('envia')}</button><p id="nota">Respondo só com o que está nos manuais. Não digite senhas nem dados pessoais.</p></form></section>`;
+<form class="escreve"><label for="campo">Escreva sua dúvida</label><textarea id="campo" rows="1" maxlength="300" enterkeyhint="send" autocomplete="off" placeholder="Escreva sua dúvida" aria-describedby="nota"></textarea><button class="envia" type="submit" aria-label="Enviar" title="Enviar">${ic('envia')}</button><p id="nota">Não digite senhas nem dados pessoais.</p></form></section>`;
   document.body.append(host);
   const $ = s => raiz.querySelector(s), lanca = $('.lanca'), painel = $('.painel'), corpo = $('#corpo'), campo = $('#campo'), log = $('#log'), tela = $('#tela');
 
